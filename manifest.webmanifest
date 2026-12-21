@@ -1,0 +1,13 @@
+{
+  "id": "./",
+  "name": "DEN｜電験三種 学習室",
+  "short_name": "DEN 電験三種",
+  "description": "電験三種の過去問を解いて復習する学習室",
+  "lang": "ja-JP",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f7f4",
+  "theme_color": "#197452",
+  "icons": [{"src":"./icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}
