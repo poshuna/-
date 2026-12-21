@@ -1,0 +1,74 @@
+/* Smartphone layout and the PDF page viewer */
+.mobile-pdf { display: none; }
+@media (max-width: 800px) {
+  .pdf-frame.has-mobile-pdf { height: auto !important; overflow: visible; background: #edf1ee; }
+  .pdf-frame.has-mobile-pdf iframe { display: none; }
+  .has-mobile-pdf .mobile-pdf { display: block; }
+  .mobile-pdf { padding: 8px; }
+  .mobile-pdf-tools { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+  .mobile-pdf-tools button, .mobile-pdf-tools input, .mobile-pdf-tools a { min-height: 40px; border: 1px solid #ccd9d0; border-radius: 8px; background: white; color: #244b38; font: inherit; font-size: 14px; padding: 6px 9px; }
+  .mobile-pdf-tools button:disabled { opacity: .45; }
+  .mobile-pdf-tools input { width: 4.2em; text-align: center; font-size: 16px; }
+  .mobile-pdf-tools a { display: inline-flex; align-items: center; text-decoration: none; }
+  .mobile-pdf-scroll { overflow: auto; max-width: 100%; background: #dce4de; border-radius: 5px; }
+  .mobile-pdf-scroll canvas { display: block; margin: 0 auto; background: white; }
+  .mobile-pdf-status { font-size: 13px; color: #4b6255; text-align: center; padding: 12px 4px; }
+}
+@media (max-width: 600px) {
+  body { -webkit-text-size-adjust: 100%; }
+  .app { min-height: 100dvh; }
+  .topbar { height: 54px; padding: 0 max(14px, env(safe-area-inset-left)) 0 max(14px, env(safe-area-inset-left)); gap: 9px; }
+  .brandmark { width: 30px; height: 30px; border-radius: 9px; }
+  .brand { font-size: 19px; }
+  .top-note { display: block; font-size: 12px; }
+  .top-right { display: none; }
+  .layout { display: block; padding: 15px max(12px, env(safe-area-inset-left)) calc(90px + env(safe-area-inset-bottom)); }
+  .sidebar { padding: 0; }
+  .side-label, .side-card, .date-pill { display: none; }
+  .nav { position: fixed; z-index: 20; bottom: 0; left: 0; right: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; padding: 5px max(5px, env(safe-area-inset-left)) calc(5px + env(safe-area-inset-bottom)); background: #fff; border-top: 1px solid var(--line); box-shadow: 0 -3px 16px #1836270d; }
+  .nav button { min-width: 0; min-height: 52px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; padding: 4px 2px; text-align: center; font-size: 11px; line-height: 1.2; border-radius: 9px; }
+  .nav .nav-label { display: none; }
+  .nav button::after { content: attr(data-short); }
+  .nav-icon { display: block; width: auto; font-size: 20px; line-height: 1.15; }
+  .heading { margin-bottom: 14px; }
+  .heading h1 { font-size: 22px; }
+  .heading p { font-size: 13px; }
+  .eyebrow { font-size: 10px; }
+  .grid, .lower, .setup-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .lower { margin-top: 12px; }
+  .panel, .card-pad { padding: 14px; border-radius: 13px; }
+  .welcome { padding: 16px; gap: 9px; border-radius: 13px; margin-bottom: 12px; }
+  .welcome h2 { font-size: 17px; }
+  .welcome .streak { min-width: 68px; padding-left: 8px; }
+  .streak b { font-size: 19px; }
+  .subject { padding: 9px; gap: 6px; flex-wrap: wrap; }
+  .subject-ico { width: 30px; height: 30px; }
+  .subject .pct { margin-left: 0; }
+  .stat-row { gap: 5px; }
+  .stat { padding: 8px; }
+  .stat b { font-size: 18px; }
+  .field select, input { font-size: 16px; }
+  .primary, .secondary, .plain { min-height: 44px; }
+  .action-row { flex-wrap: wrap; gap: 8px; }
+  #view-library .action-row, #view-library .action-row > div { width: 100%; }
+  #view-library .action-row > div:last-child { display: grid !important; grid-template-columns: 1fr; }
+  #view-library .action-row button { width: 100%; }
+  .q-text { font-size: 16px; overflow-wrap: anywhere; }
+  .choice { min-height: 46px; padding: 9px 10px; }
+  .quiz-top { flex-wrap: wrap; gap: 7px; }
+  .quiz-footer { gap: 6px; flex-wrap: wrap; }
+  .quiz-footer .right { margin-left: auto; }
+  .history-row { grid-template-columns: minmax(0, 1fr) auto; gap: 3px 8px; padding: 10px 2px; font-size: 13px; }
+  .history-row .hdate { grid-column: 1 / -1; }
+  .history-row > :nth-child(3) { color: var(--muted); font-size: 12px; }
+  .review-head, .q-meta { flex-wrap: wrap; }
+  .review-q, .review-answer, .footnote, .banner { overflow-wrap: anywhere; }
+  .result-strip { padding: 8px 3px; }
+  .result-strip b { font-size: 15px; }
+  .result-actions { flex-wrap: wrap; }
+  .pdf-frame:not(.has-mobile-pdf) { height: min(65dvh, 620px) !important; }
+}
+@media (max-width: 360px) {
+  .subject-list { grid-template-columns: 1fr; }
+  .top-note { font-size: 11px; }
+}

@@ -9,7 +9,7 @@ const mime = new Map([
   [".html", "text/html; charset=utf-8"], [".js", "text/javascript; charset=utf-8"],
   [".mjs", "text/javascript; charset=utf-8"], [".css", "text/css; charset=utf-8"],
   [".json", "application/json; charset=utf-8"], [".webmanifest", "application/manifest+json"],
-  [".svg", "image/svg+xml"], [".pdf", "application/pdf"]
+  [".svg", "image/svg+xml"], [".pdf", "application/pdf"], [".wasm", "application/wasm"], [".ttf", "font/ttf"]
 ]);
 
 http.createServer((req, res) => {
@@ -43,3 +43,4 @@ http.createServer((req, res) => {
     fs.createReadStream(filePath).pipe(res);
   });
 }).listen(port, "127.0.0.1", () => console.log(`DEN is available at http://localhost:${port}`));
+

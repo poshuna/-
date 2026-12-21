@@ -1,6 +1,6 @@
-const SHELL_CACHE = "den-shell-v3";
+const SHELL_CACHE = "den-shell-v4";
 const PDF_CACHE = "den-exam-pdfs-v1";
-const SHELL = ["./", "./index.html", "./catalog.js", "./answer-keys.js", "./manifest.webmanifest", "./icon.svg"];
+const SHELL = ["./", "./index.html", "./catalog.js", "./answer-keys.js", "./manifest.webmanifest", "./icon.svg", "./mobile.css", "./pdf-mobile.js", "./pdfjs-assets.js", "./vendor/pdfjs/legacy/pdf.min.mjs", "./vendor/pdfjs/legacy/pdf.worker.min.mjs"];
 
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(SHELL_CACHE).then(cache => cache.addAll(SHELL)));
@@ -23,18 +23,25 @@ self.addEventListener("message", event => {
     const cache = await caches.open(PDF_CACHE);
     let complete = 0;
     const failures = [];
-    for (const file of files) {
-      try {
-        const request = new Request(new URL(file, self.registration.scope), {cache:"reload"});
-        const response = await fetch(request);
-        if (!response.ok) throw new Error(`HTTP ${response.status}`);
-        await cache.put(request, response.clone());
-      } catch (error) {
-        failures.push({file, message:error.message});
+    let next = 0;
+    async function saveNext() {
+      while (next < files.length) {
+        const file = files[next++];
+        try {
+          const request = new Request(new URL(file, self.registration.scope));
+          if (!await cache.match(request)) {
+            const response = await fetch(request);
+            if (!response.ok) throw new Error(`HTTP ${response.status}`);
+            await cache.put(request, response.clone());
+          }
+        } catch (error) {
+          failures.push({file, message:error.message});
+        }
+        complete++;
+        port?.postMessage({type:"CACHE_PROGRESS", complete, total:files.length, failures:failures.length});
       }
-      complete++;
-      port?.postMessage({type:"CACHE_PROGRESS", complete, total:files.length, failures:failures.length});
     }
+    await Promise.all(Array.from({length: 4}, saveNext));
     port?.postMessage({type:"CACHE_DONE", complete, total:files.length, failures});
   })());
 });
